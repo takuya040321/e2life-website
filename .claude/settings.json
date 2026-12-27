@@ -12,7 +12,32 @@
             "statusMessage": "push 前に format/lint/type-check/test/build/e2e/lighthouse を検証中..."
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/inuitakuya/projects/claude-assets/scripts/block-destructive-commands.sh"
+          }
+        ]
       }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/.env.local)",
+      "Read(//**/rakuten.env)",
+      "Read(//**/*.key)",
+      "Read(~/.ssh/**)",
+      "Read(~/.clasprc.json)",
+      "Read(~/.codex/auth.json)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.config/rclone/**)",
+      "Read(~/.config/gcp/**)",
+      "Read(~/.config/claude/oauth-token)",
+      "Read(~/.config/sedori/yanoman_storage_state.json)"
     ]
   }
 }
