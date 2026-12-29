@@ -22,6 +22,12 @@
 - docs/coding-standards.md
 - docs/architecture.md
 
+### 作る・直す前に参照
+
+- docs/PRODUCT.md（ページや文言を足す・直す・消すとき。目的と、やめたもの。requirements.md と食い違ったらこちらを優先）
+- docs/DESIGN.md（見た目に触るとき）
+- docs/safety-notes.md（公開する内容・フォーム・外部サービス・鍵に触るとき、安全面を点検するとき）
+
 ### 実装時に参照
 
 - docs/requirements.md
