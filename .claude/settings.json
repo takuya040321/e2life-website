@@ -22,6 +22,18 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 /Users/inuitakuya/projects/claude-assets/scripts/test-gate.py",
+            "timeout": 150,
+            "statusMessage": "変えたコードのテストを確かめています..."
+          }
+        ]
+      }
     ]
   },
   "permissions": {
