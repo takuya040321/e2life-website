@@ -13,7 +13,7 @@ describe("aiTopics", () => {
     for (const topic of aiTopics) {
       expect(topic.summary.length).toBeGreaterThan(0);
       expect(topic.overview.length).toBeGreaterThan(0);
-      expect(topic.howSteps?.length).toBeGreaterThanOrEqual(5);
+      expect(topic.howSteps?.length).toBeGreaterThanOrEqual(4);
       for (const step of topic.howSteps ?? []) {
         expect(step.title.length).toBeGreaterThan(0);
         expect(step.body.length).toBeGreaterThan(0);
@@ -23,7 +23,7 @@ describe("aiTopics", () => {
   });
 
   it("getAiTopic returns the matching topic or undefined", () => {
-    expect(getAiTopic("sns")?.title).toBe("SNS 発信の自動化");
+    expect(getAiTopic("sns")?.title).toBe("SNS 発信の下書きづくり");
     expect(getAiTopic("unknown")).toBeUndefined();
   });
 });

@@ -7,7 +7,7 @@ describe("AiTopicPage", () => {
   it("renders the overview and the How steps for sns", async () => {
     const ui = await AiTopicPage({ params: Promise.resolve({ slug: "sns" }) });
     render(ui);
-    expect(screen.getByRole("heading", { level: 2, name: "SNS 発信の自動化" })).toHaveClass(
+    expect(screen.getByRole("heading", { level: 2, name: "SNS 発信の下書きづくり" })).toHaveClass(
       "font-serif",
     );
     expect(
@@ -17,11 +17,11 @@ describe("AiTopicPage", () => {
       screen.getByRole("heading", { level: 4, name: "どう実現しているか" }),
     ).toBeInTheDocument();
     expect(screen.getByText("01")).toBeInTheDocument();
-    expect(screen.getByText("07")).toBeInTheDocument();
+    expect(screen.getByText("04")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 5,
-        name: "Mac の launchd で毎朝、定時に起動する",
+        name: "最新情報から発信ネタを選ぶ",
       }),
     ).toBeInTheDocument();
   });

@@ -34,7 +34,7 @@ describe("AiHubPage", () => {
 
   it("renders the 12 topic cards covering all domains", () => {
     render(<AiHubPage />);
-    expect(screen.getByRole("link", { name: /SNS 発信の自動化/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /SNS 発信の下書きづくり/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /情報収集・配信/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /画像コンテンツの生成/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /ナレッジ・記録の自動化/ })).toBeInTheDocument();

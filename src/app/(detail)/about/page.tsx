@@ -81,7 +81,7 @@ export default function AboutPage() {
             <JapaneseLineBreak text="2016 年に製品技術者として就業し、製造業の改善目線を持ったまま 2023 年にシステムエンジニアへ転身。" />
           </p>
           <p>
-            <JapaneseLineBreak text="いまは AI ネイティブな開発プロセス設計に集中し、複数の AI を組織のように分業させて、開発・運用・コンテンツ生成まで AI 自走で回す仕組みを設計しています。" />
+            <JapaneseLineBreak text="いまは AI ネイティブな開発プロセス設計に集中し、複数の AI を組織のように分業させて、開発や運用を AI 自走で進める仕組みを設計しています。" />
           </p>
         </div>
       </section>
