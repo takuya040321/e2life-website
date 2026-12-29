@@ -15,11 +15,13 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
     title: "AI を、ひとつの組織のように経営するエンジニア",
     description,
     url: "/",
   },
   twitter: {
+    card: "summary_large_image",
     title: "AI を、ひとつの組織のように経営するエンジニア",
     description,
   },
