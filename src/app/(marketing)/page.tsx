@@ -8,7 +8,7 @@ import { ProcessSection } from "@/components/sections/process-section";
 import { WhatIDoSection } from "@/components/sections/what-i-do-section";
 
 const description =
-  "個人事業主・小規模事業・開発組織の判断負荷を、役割を分けた AI と記録基盤の組み合わせで下げます。AI ネイティブな開発プロセス設計エンジニアのポートフォリオサイト。";
+  "個人事業主・小規模事業・開発組織の判断負荷を、役割を分けた AI と記録基盤の組み合わせで下げます。AI ネイティブな開発プロセス設計エンジニアが、AI の使い方と仕組みの設計を紹介する自社サイトです。";
 
 export const metadata: Metadata = {
   title: "AI を、ひとつの組織のように経営するエンジニア",

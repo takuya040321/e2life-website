@@ -13,6 +13,20 @@ test.describe("security headers", () => {
     expect(headers["permissions-policy"]).toContain("camera=()");
     expect(headers["permissions-policy"]).toContain("browsing-topics=()");
   });
+
+  test("CSP allows Google Analytics without wildcard sources", async ({ request }) => {
+    const response = await request.get("/");
+    const csp = response.headers()["content-security-policy"] ?? "";
+    const directive = (name: string) =>
+      csp.split("; ").find((entry) => entry.startsWith(`${name} `)) ?? "";
+
+    expect(directive("script-src")).toContain("https://www.googletagmanager.com");
+    expect(directive("img-src")).toContain("https://*.google-analytics.com");
+    expect(directive("connect-src")).toContain("https://*.google-analytics.com");
+    expect(directive("connect-src")).toContain("https://*.analytics.google.com");
+    expect(directive("script-src")).not.toMatch(/\s(\*|https:)(\s|$)/);
+    expect(directive("connect-src")).not.toMatch(/\s(\*|https:)(\s|$)/);
+  });
 });
 
 test.describe("XSS prevention", () => {

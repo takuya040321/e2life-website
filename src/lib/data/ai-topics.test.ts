@@ -22,6 +22,13 @@ describe("aiTopics", () => {
     }
   });
 
+  it("describes curation as a paused weekly mechanism", () => {
+    const curation = getAiTopic("curation");
+    expect(curation?.summary).toContain("休止中");
+    expect(curation?.overview).toContain("休止");
+    expect(JSON.stringify(curation)).not.toContain("毎日定時");
+  });
+
   it("getAiTopic returns the matching topic or undefined", () => {
     expect(getAiTopic("sns")?.title).toBe("SNS 発信の下書きづくり");
     expect(getAiTopic("unknown")).toBeUndefined();

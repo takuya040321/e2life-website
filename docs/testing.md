@@ -190,7 +190,7 @@ GitHub Actions の CI は 2026-06-02 に一度全廃した
 
 - `git push` 前に全段階を通過することが必須
 - **別リポジトリのセッションから push するときは発火しない**。その場合は上の 7 コマンドを手で実行してから push する
-- Playwright のブラウザバイナリは事前に `pnpm exec playwright install --with-deps chromium` で導入しておく
+- Playwright は、手元に入っている Chrome 本体を使う。普段のプロファイルは使わない (`playwright.config.ts` の `channel: "chrome"`)。Playwright 専用ブラウザの導入は要らない。環境変数 `CI` があるときだけ専用の Chromium を使うので、その環境では `pnpm exec playwright install --with-deps chromium` で導入する
 - Lighthouse は `.lighthouserc.json` の `upload.target: temporary-public-storage` でローカル実行
 - 基準値を下回った段階で push がブロックされる
 

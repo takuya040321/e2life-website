@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 const sendMock = vi.fn();
 
@@ -10,8 +10,38 @@ vi.mock("resend", () => ({
 
 import { sendContactEmail } from "./email";
 
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+  sendMock.mockReset();
+});
+
 describe("sendContactEmail", () => {
-  it("returns ok and logs when API key is missing", async () => {
+  it.each([
+    { apiKey: undefined, to: "to@example.com" },
+    { apiKey: "resend-key", to: undefined },
+  ])("fails in production when mail settings are missing", async ({ apiKey, to }) => {
+    vi.stubEnv("NODE_ENV", "production");
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const result = await sendContactEmail({
+      apiKey,
+      to,
+      from: "from@example.com",
+      name: "テスト太郎",
+      email: "test@example.com",
+      message: "テストメッセージ",
+    });
+
+    expect(result.ok).toBe(false);
+    expect(sendMock).not.toHaveBeenCalled();
+    expect(logSpy).not.toHaveBeenCalled();
+    // 問い合わせた人の情報をログに残さない
+    expect(JSON.stringify(errorSpy.mock.calls)).not.toContain("test@example.com");
+  });
+
+  it("returns ok and logs outside production when API key is missing", async () => {
     const consoleLogSpy = vi.spyOn(console, "log").mockImplementation(() => {});
     const result = await sendContactEmail({
       apiKey: undefined,

@@ -7,7 +7,7 @@ test.describe("SEO metadata", () => {
     const description = page.locator('meta[name="description"]');
     await expect(description).toHaveAttribute(
       "content",
-      /AI ネイティブな開発プロセス設計エンジニア/,
+      /AI ネイティブな開発プロセス設計エンジニア.*自社サイト/,
     );
   });
 

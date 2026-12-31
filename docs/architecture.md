@@ -114,7 +114,7 @@ src/components/
 
 | レイヤー    | 責務                                           | 例                                        |
 | ----------- | ---------------------------------------------- | ----------------------------------------- |
-| `ui/`       | 見た目のみ。ビジネスロジックを含まない         | Button, Card, Badge, Input                |
+| `ui/`       | 見た目のみ。ビジネスロジックを含まない         | Button, Badge, Input                      |
 | `layout/`   | ページ構造。ナビゲーション、ヘッダー、フッター | Header, Footer, SideNav                   |
 | `sections/` | LP の各セクション。ページ固有                  | HeroSection, StrengthsSection, CTASection |
 | `shared/`   | 複数ページで再利用するコンポーネント           | SkillBadge, CareerCard, SectionHeading    |

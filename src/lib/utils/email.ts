@@ -16,6 +16,11 @@ export async function sendContactEmail(input: SendContactEmailInput): Promise<Se
   const { apiKey, to, from, name, email, company, message } = input;
 
   if (!apiKey || !to) {
+    if (process.env.NODE_ENV === "production") {
+      console.error("[contact-form] メール送信の設定が不足しています");
+      return { ok: false, error: "mail-not-configured" };
+    }
+
     // ローカル開発時のフォールバック: メール内容をログ出力
     console.log("[contact-form] (API キー未設定のため送信スキップ)", {
       from,
